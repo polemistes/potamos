@@ -1,0 +1,35 @@
+# Maintainer: Potamos
+pkgname=potamos
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="Open video torrents, stream or download them, and keep a library"
+arch=('any')
+license=('unknown')
+depends=('python' 'libtorrent-rasterbar' 'pyside6' 'python-mpv' 'mpv' 'hicolor-icon-theme')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+checkdepends=('python-pytest' 'ffmpeg' 'xdg-utils')
+optdepends=('vlc: play in VLC instead of mpv'
+            'xdg-utils: make Potamos the default handler with xdg-mime')
+install=potamos.install
+# Made by make-package.sh from the source tree.
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('958aabd2e3bcbc26198a0a3a67939cd7fa1fd3a0439724e197d4fd6b9d6055d2')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  python -m pytest -q -p no:cacheprovider tests
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  sed 's|"@EXEC@"|potamos|' desktop/potamos.desktop.in |
+    install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/potamos.desktop"
+  install -Dm644 potamos/data/potamos.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/potamos.svg"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

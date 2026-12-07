@@ -1,0 +1,4 @@
+post_remove() {
+  echo ":: If Potamos was your default torrent handler, set another one, e.g.:"
+  echo "   xdg-mime default deluge.desktop application/x-bittorrent x-scheme-handler/magnet"
+}

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Potamos
+GenericName=Torrent Video Player
+Comment=Stream or download video torrents
+Exec="@EXEC@" %U
+Icon=potamos
+Terminal=false
+Categories=AudioVideo;Video;Player;
+MimeType=application/x-bittorrent;x-scheme-handler/magnet;
+Keywords=torrent;magnet;stream;video;
+StartupWMClass=potamos
+SingleMainWindow=true

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,8 @@ name = "potamos"
 dynamic = ["version"]
 description = "Open video torrents, stream or download them, and keep a library"
 readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 # Runtime dependencies (libtorrent, PySide6, python-mpv) come from the
 # distribution's packages, not from PyPI; see packaging/arch/PKGBUILD.

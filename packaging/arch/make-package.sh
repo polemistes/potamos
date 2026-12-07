@@ -12,7 +12,7 @@ sed -i "s/^pkgver=.*/pkgver=$VER/" "$HERE/PKGBUILD"
 tar -C "$ROOT" --exclude=__pycache__ --exclude='*.pyc' \
     --transform "s|^|potamos-$VER/|" \
     -czf "$HERE/potamos-$VER.tar.gz" \
-    pyproject.toml README.md potamos bin desktop tests install.sh uninstall.sh
+    pyproject.toml README.md LICENSE potamos bin desktop tests install.sh uninstall.sh
 cd "$HERE"
 updpkgsums
 makepkg -fc "$@"

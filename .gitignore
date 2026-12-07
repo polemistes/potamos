@@ -9,3 +9,7 @@ packaging/arch/*.pkg.tar.zst
 packaging/arch/*.tar.gz
 packaging/arch/src/
 packaging/arch/pkg/
+
+# Planning notes, kept locally only
+PLAN.md
+CLAUDE.md

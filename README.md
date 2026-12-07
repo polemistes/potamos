@@ -163,3 +163,14 @@ Qt runs on its off-screen platform, so no windows appear.
   `QOpenGLWidget`, which works on Wayland (mpv's `--wid` embedding is X11
   only). If OpenGL cannot be set up, Potamos says so, switches the setting to
   external mpv (or VLC) and plays the file there.
+
+## Licence
+
+Copyright © 2026 polemistes
+
+Potamos is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. It is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See [LICENSE](LICENSE) for the full text.
